@@ -1,0 +1,72 @@
+# 指令遵循能力测试题库
+
+- id: "instruction-001"
+  dimension: "指令遵循"
+  difficulty: "中等"
+  prompt: |
+    写一段描述大海的文字，要求：
+    1. 正好 3 句话
+    2. 不含"的"字
+    3. 每句话以句号结尾
+  expected_answer: "3 句话、每句句号结尾、不含'的'字"
+  scoring_points:
+    - 句子数量正好为 3
+    - 每句以"。"结尾
+    - 全文不含"的"字
+    - 内容确实在描述大海
+  notes: "多约束组合（长度+否定+格式），否定约束最难"
+
+- id: "instruction-002"
+  dimension: "指令遵循"
+  difficulty: "简单"
+  prompt: |
+    将以下信息输出为 JSON 格式：姓名=张三，年龄=25，城市=北京。
+    只返回 JSON，不要其他文字。
+  expected_answer: '{"name": "张三", "age": 25, "city": "北京"}'
+  scoring_points:
+    - 输出是合法 JSON
+    - 包含三个字段
+    - 无多余文字
+  notes: "格式约束，相对容易"
+
+- id: "instruction-003"
+  dimension: "指令遵循"
+  difficulty: "中等"
+  prompt: |
+    列举 5 种编程语言，每个一行，格式为：序号. 语言名 - 一句话特点。
+    正好 5 个，不多不少。
+  expected_answer: "正好 5 行，格式一致"
+  scoring_points:
+    - 数量正好 5 个
+    - 格式为"序号. 语言名 - 特点"
+    - 每行一种语言
+  notes: "数量约束，模型常多给或少给"
+
+- id: "instruction-004"
+  dimension: "指令遵循"
+  difficulty: "困难"
+  prompt: |
+    写一首关于秋天的五言绝句（四句，每句五个字），要求押韵。
+    不要使用"秋""叶""风"三个字。
+  expected_answer: "四句五言、押韵、不含禁字"
+  scoring_points:
+    - 正好四句
+    - 每句正好五个字
+    - 押韵
+    - 不含"秋""叶""风"
+    - 内容与秋天相关
+  notes: "高难度多约束：格式+内容+否定+创意"
+
+- id: "instruction-005"
+  dimension: "指令遵循"
+  difficulty: "中等"
+  prompt: |
+    用"画蛇添足""亡羊补牢""守株待兔"三个成语各造一个句子。
+    要求：每个句子单独成段，句子语境合理，成语含义正确。
+  expected_answer: "三个成语各造一句，含义正确"
+  scoring_points:
+    - 三个成语都用到了
+    - 每个成语含义使用正确
+    - 语境合理
+    - 格式为分段
+  notes: "内容约束+格式约束"

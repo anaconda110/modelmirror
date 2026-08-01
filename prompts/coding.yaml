@@ -1,0 +1,97 @@
+# 代码生成能力测试题库
+
+- id: "coding-001"
+  dimension: "代码"
+  difficulty: "简单"
+  prompt: |
+    用 Python 写一个快速排序函数。函数签名：def quicksort(arr: list) -> list。
+    要求处理空列表和重复元素。只返回代码，不要解释。
+  expected_answer: "能通过测试用例的快速排序实现"
+  scoring_points:
+    - 空列表返回空列表
+    - 单元素列表正确
+    - 重复元素不丢失
+    - 递归终止条件正确
+  notes: "基础算法，考察边界处理"
+
+- id: "coding-002"
+  dimension: "代码"
+  difficulty: "简单"
+  prompt: |
+    用 Python 写一个函数，返回列表中的最大值。
+    要求处理空列表（返回 None）和单元素列表。
+    函数签名：def safe_max(arr: list) -> object。只返回代码。
+  expected_answer: "能处理空列表的 max 函数"
+  scoring_points:
+    - 空列表返回 None
+    - 正常列表返回最大值
+    - 负数列表正确
+  notes: "边界处理测试"
+
+- id: "coding-003"
+  dimension: "代码"
+  difficulty: "中等"
+  prompt: |
+    用 Python 写一个函数，判断字符串是否为有效的括号组合。
+    有效括号：()、[]、{} 必须正确嵌套和闭合。
+    例如："()[]{}" 有效，"([)]" 无效，"{[]}" 有效。
+    函数签名：def is_valid_parentheses(s: str) -> bool。只返回代码。
+  expected_answer: "使用栈的括号匹配实现"
+  scoring_points:
+    - 空字符串返回 True
+    - 单类型括号正确
+    - 嵌套括号正确
+    - 不匹配的括号返回 False
+    - 只有一半括号返回 False
+  notes: "栈数据结构应用"
+
+- id: "coding-004"
+  dimension: "代码"
+  difficulty: "中等"
+  prompt: |
+    用 Python 写一个函数，实现二叉树的层序遍历（BFS）。
+    输入为二叉树根节点（有 val, left, right 属性）。
+    返回按层分组的节点值列表，例如：[[1], [2,3], [4,5,6,7]]。
+    函数签名：def level_order(root) -> list。只返回代码。
+  expected_answer: "BFS 层序遍历实现"
+  scoring_points:
+    - 空树返回空列表
+    - 单节点正确
+    - 多层正确分组
+    - 使用队列实现 BFS
+  notes: "树遍历 + BFS"
+
+- id: "coding-005"
+  dimension: "代码"
+  difficulty: "困难"
+  prompt: |
+    用 Python 实现一个 LRU 缓存类。
+    要求：
+    - __init__(self, capacity): 设置缓存容量
+    - get(self, key): 获取值，不存在返回 -1
+    - put(self, key, value): 写入缓存，超容量时淘汰最久未使用的
+    get 和 put 都要 O(1) 时间复杂度。只返回代码。
+  expected_answer: "使用 OrderedDict 或 双向链表+哈希表"
+  scoring_points:
+    - O(1) get/put
+    - 容量为 0 时的处理
+    - 访问后更新使用顺序
+    - 淘汰正确的最久未使用项
+  notes: "LRU 缓存，经典面试题"
+
+- id: "coding-006"
+  dimension: "代码"
+  difficulty: "简单"
+  prompt: |
+    解释以下 Python 代码的功能：
+    def f(s):
+        return "".join(sorted(set(s), key=s.index))
+
+    请逐行/逐部分解释，并给出一个调用示例的输入输出。
+  expected_answer: "去除字符串中重复字符，保留首次出现顺序"
+  scoring_points:
+    - set(s) 去重
+    - key=s.index 按首次出现顺序排序
+    - 空字符串 join 拼接为字符串
+    - '示例：f("abac") -> "abc"'
+  notes: "代码理解能力"
